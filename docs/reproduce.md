@@ -1,5 +1,19 @@
 # 使用Efinity复现
 
+## 首次获取与检查
+
+安装 Git 和 Python 3 后，在终端执行：
+
+```powershell
+git clone https://github.com/lalana-bit/Style-Transfer-CNN-in-FPGA.git
+cd Style-Transfer-CNN-in-FPGA
+python tools/verify_project.py
+```
+
+后续命令均从仓库根目录执行。检查脚本仅使用 Python 标准库，无需先安装 `requirements.txt` 中的模型依赖，也无需安装 Efinity；检查通过后会输出以 `PASS project paths` 开头的结果。它只核对随附文件的一致性，板上运行仍需按下文构建或下载并实机验证。
+
+仓库通过 `.gitattributes` 保留交付文件的原始字节。若出现哈希不一致，请先核对文件是否完整下载、是否被编辑器修改或转换了换行符，再对照报错路径排查；不要直接跳过校验。
+
 ## 打开和构建
 
 1. 安装Efinity 2026.1.132及配套RISC-V SDK，打开`hardware/ti60f225_oob.xml`，器件为Ti60F225/I3。
